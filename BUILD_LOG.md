@@ -1,17 +1,19 @@
 # Build log — Channel Verdict (M3 · Where should the money go?)
 
+**Team:** Alba González and Clara Quiles · **App:** https://albagonzalezvillodre-rgb.github.io/marketing-budget-m3/
+
 ## First prompt
-"Build a single-file web app (HTML/CSS/JS, works on a phone, no login, no keys) for challenge M3: help a marketing team decide on evidence which channels to stop, keep and test. Build the course model into the app: decisions under risk and uncertainty, decision criteria, a pass mark set in advance, sunk cost and escalation of commitment."
+We pasted the full challenge brief (all five challenges, theory, deadline and hand-in rules) into Claude and wrote: *"haz este trabajo, contesta preguntas o dime paso a paso como hacerlo"* ("do this work, answer questions or tell me step by step how to do it").
 
 ## Three biggest changes
-1. **The pass mark became a lock, not just a setting.** First version only had input fields. We made results hidden until the pass mark is locked, and unlocking now requires a written reason that appears in the report — so "set in advance" is enforced, not just suggested.
-2. **Added "How do you know?" (risk vs. uncertainty).** A ROAS number alone looked like hard evidence even when it came from the platform's own dashboard. Each channel now has an evidence level; with no reliable data the verdict is always TEST (a small experiment), never KEEP or STOP.
-3. **Added the budget re-split and the decision report.** Verdicts alone didn't answer "where should the money go?". Now the same total budget is redistributed: TEST channels get a capped test share, KEEP channels share the rest by revenue, STOP channels go to zero. The report can be copied into an email.
+1. **From a brief to a working app in one file.** The AI chose challenge M3 and produced a single `index.html` (HTML/CSS/JS, no login, no keys) with three steps: lock the pass mark → enter channels and evidence → get KEEP / TEST / STOP verdicts and a new budget split.
+2. **From a file on a laptop to a live link.** The AI cannot publish to our GitHub, so we created the public repository, uploaded the files and switched on GitHub Pages ourselves, following its step-by-step instructions.
+3. **From placeholders to our real project.** The README and this log first contained a placeholder link (`YOUR-USERNAME.github.io/channel-verdict`) and a made-up repository name. We replaced them with our real app link, our repository (`marketing-budget-m3`) and our names.
 
 ## What the AI got wrong and how we fixed it
-- **It gave money to tests above what they had before.** A channel with €2,000 spend received a test budget of €4,800. We capped each test at its previous spend.
-- **Sunk-cost warnings appeared on channels the app said to KEEP**, which is confusing (keeping a good channel is not a sunk-cost error). We show the warning only when the verdict is TEST or STOP.
-- **Weights that did not add up to 100 broke the score.** We normalise the weights and show the user the total.
+- **It picked the challenge for us.** We had not chosen one; it went straight to M3. We checked that M3 fits our course model (decisions under risk and uncertainty) and kept it.
+- **Wrong repository name and link.** It assumed the repository would be called `channel-verdict`; ours is `marketing-budget-m3`. We corrected the link in the README and the build log.
+- **It wrote this build log in advance** with changes and bugs that had not happened in our session. We rewrote it to describe what really happened.
 
 ## The course model inside our app and where the user sees it
 | Course model | Where the user sees it |

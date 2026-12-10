@@ -1,8 +1,11 @@
 # Channel Verdict — M3 · Where should the money go?
 
+**Team:** Alba González and Clara Quiles
+**Repository:** https://github.com/albagonzalezvillodre-rgb/marketing-budget-m3
+
 A one-page web app that helps a marketing team decide **on evidence** which channels to **stop, keep and test**, with the same budget.
 
-**Live app:** https://YOUR-USERNAME.github.io/channel-verdict/
+**Live app:** https://albagonzalezvillodre-rgb.github.io/marketing-budget-m3/
 
 ## How it works
 1. **Set the pass mark before you look** — target ROAS, minimum score, weights of three decision criteria (return, quality of evidence, fit with strategy). Results stay hidden until you lock it. Unlocking needs a written reason that is shown in the report.
