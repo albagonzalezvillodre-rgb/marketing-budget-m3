@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Channel Verdict</title>
+<meta name="description" content="Decide on evidence which marketing channels to stop, keep and test.">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e3e1da;--accent:#2f5d50;--keep:#2f7d4f;--test:#b7791f;--stop:#b23a3a;--soft:#eef3f0;--warn:#fff4e0}
+@media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--ink:#ecebe6;--muted:#a3a29b;--line:#34332f;--accent:#7fb8a4;--keep:#5fbf86;--test:#e0a64a;--stop:#e07070;--soft:#22302b;--warn:#33291a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.9rem;margin:.2em 0 .1em;letter-spacing:-.02em}
+h2{font-size:1.2rem;margin:0 0 .3em}
+.lead{color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.step{display:inline-block;background:var(--accent);color:var(--bg);border-radius:999px;width:26px;height:26px;text-align:center;line-height:26px;font-weight:700;margin-right:8px;font-size:.9rem}
+.theory{background:var(--soft);border-left:4px solid var(--accent);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.theory b:first-child{color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:flex;flex-direction:column;font-size:.85rem;color:var(--muted);gap:4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+input:disabled{opacity:.6}
+.chk{flex-direction:row;align-items:flex-start;gap:8px;margin-top:10px;color:var(--ink)}
+.chk input{width:auto;margin-top:4px}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--bg);padding:10px 14px;font-weight:600}
+button.ghost{background:transparent;color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ch{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row .nm{font-weight:600}
+.x{background:transparent;color:var(--muted);border-color:var(--line);padding:6px 12px}
+.muted{color:var(--muted)}
+.lockstate{margin-top:10px;font-size:.92rem}
+.badge{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.06em;border-radius:6px;padding:3px 9px;color:#fff}
+.KEEP{background:var(--keep)}.TEST{background:var(--test)}.STOP{background:var(--stop)}
+.res{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}
+.res h3{margin:0 0 4px;font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.meta{font-size:.85rem;color:var(--muted)}
+.flag{background:var(--warn);border-radius:8px;padding:8px 10px;margin-top:8px;font-size:.9rem}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.sum div{border-radius:10px;padding:10px 4px;border:1px solid var(--line)}
+.sum b{display:block;font-size:1.5rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}
+td.n,th.n{text-align:right}
+.scroll{overflow-x:auto}
+details summary{cursor:pointer;font-weight:700;color:var(--accent)}
+details li{margin:6px 0}
+footer{color:var(--muted);font-size:.8rem;margin-top:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="muted" style="margin:0">Challenge M3 · Where should the money go?</p>
+  <h1>Channel Verdict</h1>
+  <p class="lead">The budget doesn't grow, the channels do. Decide on evidence which channels to <b style="color:var(--stop)">stop</b>, <b style="color:var(--keep)">keep</b> and <b style="color:var(--test)">test</b> — not on what you paid for last year.</p>
+
+  <div class="card">
+    <details>
+      <summary>📘 Course model inside this app (tap to open)</summary>
+      <ul>
+        <li><b>A pass mark set in advance</b> — Step 1. You define what "good" means and lock it <i>before</i> the results are shown. Moving it later requires a written reason, which goes into the report.</li>
+        <li><b>Decision criteria</b> — Step 1. Three weighted criteria: return (ROAS), quality of evidence, fit with strategy. Every verdict shows its score against the pass mark.</li>
+        <li><b>Decisions under risk vs. uncertainty</b> — Step 2 &amp; 3. "How do you know?" classifies each channel: measured or estimated odds = risk; no reliable data = uncertainty → the app says TEST, never KEEP or STOP blindly.</li>
+        <li><b>Sunk cost &amp; escalation of commitment</b> — Step 3. Red-flag boxes appear when a weak channel is defended by past investment or years of habit, or when it already failed the last review.</li>
+      </ul>
+    </details>
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="card">
+    <h2><span class="step">1</span>Set the pass mark — before you look</h2>
+    <div class="theory"><b>Course model · pass mark set in advance + decision criteria.</b> If you decide what "good enough" means after seeing the numbers, you will bend the bar to protect the channel you like. Lock it first.</div>
+    <div class="grid">
+      <label>Target return (ROAS ×)<input id="pm-targetRoas" type="number" step="0.1" min="0.1" inputmode="decimal"></label>
+      <label>Pass mark (score 0–100)<input id="pm-minScore" type="number" min="0" max="100" inputmode="numeric"></label>
+      <label>Test budget (% of total)<input id="pm-testShare" type="number" min="0" max="50" inputmode="numeric"></label>
+    </div>
+    <p class="meta" style="margin:12px 0 6px">Weight of each decision criterion (<span id="wsum"></span>):</p>
+    <div class="grid">
+      <label>Return (revenue per €)<input id="pm-wR" type="number" min="0" inputmode="numeric"></label>
+      <label>Quality of evidence<input id="pm-wE" type="number" min="0" inputmode="numeric"></label>
+      <label>Fit with brand strategy<input id="pm-wF" type="number" min="0" inputmode="numeric"></label>
+    </div>
+    <div class="btns"><button id="lockBtn"></button></div>
+    <div id="lockState" class="lockstate"></div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="card">
+    <h2><span class="step">2</span>List your channels and the evidence</h2>
+    <div class="theory"><b>Course model · risk vs. uncertainty.</b> "How do you know?" matters as much as the number. A tested result is a decision under risk; a platform's own report or a gut feeling is uncertainty.</div>
+    <div id="channels"></div>
+    <div class="btns">
+      <button id="addBtn">+ Add channel</button>
+      <button id="exBtn" class="ghost">Load example (6 channels)</button>
+      <button id="clrBtn" class="ghost">Clear all</button>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="card">
+    <h2><span class="step">3</span>Verdicts and new budget</h2>
+    <div class="theory"><b>Course model · sunk cost &amp; escalation of commitment.</b> Money already spent is gone whatever you decide. Only future returns count. Watch for the orange warnings.</div>
+    <div id="results"></div>
+  </section>
+
+  <footer>Channel Verdict · built in the Topic 10 Hackathon · your data stays in this browser.</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>'€'+Math.round(n).toLocaleString('en-GB');
+const fmtTime=t=>new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const DEF={pm:{targetRoas:3,minScore:60,wR:50,wE:25,wF:25,testShare:15},locked:false,lockedAt:null,changes:[],channels:[]};
+const PM=['targetRoas','minScore','testShare','wR','wE','wF'];
+const EV={3:'Tested (A/B or hold-out)',2:'Tracked (analytics / UTM)',1:'Platform says so / gut feeling'};
+const LAST={never:'Never reviewed',passed:'Passed',failed:'Failed'};
+let S=load();
+
+function load(){try{const r=localStorage.getItem('cv-state');if(r){const o=JSON.parse(r);if(o&&o.pm&&Array.isArray(o.channels))return o}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function save(){try{localStorage.setItem('cv-state',JSON.stringify(S))}catch(e){}}
+function newCh(o){return Object.assign({id:Math.random().toString(36).slice(2,9),name:'',spend:0,revenue:0,ev:2,fit:3,years:0,last:'never',sunk:false},o||{})}
+
+/* ---------- Step 1 ---------- */
+function renderPM(){
+  PM.forEach(f=>{const el=$('#pm-'+f);el.value=S.pm[f];el.disabled=S.locked});
+  const w=S.pm.wR+S.pm.wE+S.pm.wF;
+  $('#wsum').textContent=w===100?'total 100 ✓':'total '+w+' — they are normalised to 100%';
+  $('#lockBtn').textContent=S.locked?'Unlock (needs a written reason)':'🔒 Lock pass mark';
+  $('#lockBtn').className=S.locked?'ghost':'';
+  $('#lockState').innerHTML=S.locked
+    ?`🔒 Locked at ${fmtTime(S.lockedAt)}. The results below can't move the bar.`
+    :'🔓 Not locked. <b>Results stay hidden until you lock the pass mark.</b>';
+}
+PM.forEach(f=>$('#pm-'+f).addEventListener('input',e=>{S.pm[f]=parseFloat(e.target.value)||0;save();renderPM()}));
+$('#lockBtn').addEventListener('click',()=>{
+  if(!S.locked){S.locked=true;S.lockedAt=Date.now()}
+  else{
+    const reason=prompt('You are about to move the pass mark after setting it.\nWhy? (This is written into the decision report.)');
+    if(!reason||!reason.trim())return;
+    S.changes.push({at:Date.now(),reason:reason.trim(),before:Object.assign({},S.pm)});
+    S.locked=false;
+  }
+  save();renderPM();renderResults();
+});
+
+/* ---------- Step 2 ---------- */
+function opts(map,sel){return Object.keys(map).sort((a,b)=>isNaN(a)?0:b-a).map(k=>`<option value="${k}" ${String(sel)===k?'selected':''}>${map[k]}</option>`).join('')}
+function renderChannels(){
+  const box=$('#channels');
+  if(!S.channels.length){box.innerHTML='<p class="muted">No channels yet. Add one, or load the example to see how it works.</p>';return}
+  const FIT={5:'5 · core to strategy',4:'4',3:'3 · neutral',2:'2',1:'1 · off-brand'};
+  box.innerHTML=S.channels.map(c=>`<div class="ch" data-id="${c.id}">
+    <div class="row"><input class="nm" data-f="name" value="${esc(c.name)}" placeholder="Channel name (e.g. Meta Ads)"><button class="x" data-del="${c.id}" aria-label="Remove channel">✕</button></div>
+    <div class="grid">
+      <label>Spend last period (€)<input data-f="spend" type="number" min="0" inputmode="decimal" value="${c.spend}"></label>
+      <label>Revenue it brought (€)<input data-f="revenue" type="number" min="0" inputmode="decimal" value="${c.revenue}"></label>
+      <label>How do you know?<select data-f="ev">${opts(EV,c.ev)}</select></label>
+      <label>Fit with brand strategy<select data-f="fit">${opts(FIT,c.fit)}</select></label>
+      <label>Years we've used it<input data-f="years" type="number" min="0" inputmode="numeric" value="${c.years}"></label>
+      <label>Last budget review<select data-f="last">${opts(LAST,c.last)}</select></label>
+    </div>
+    <label class="chk"><input type="checkbox" data-f="sunk" ${c.sunk?'checked':''}> The main argument to keep it is what we already invested (contracts, set-up, years of effort)</label>
+  </div>`).join('');
+}
+function onEdit(e){
+  const el=e.target,f=el.dataset.f;if(!f)return;
+  const c=S.channels.find(x=>x.id===el.closest('.ch').dataset.id);if(!c)return;
+  if(el.type==='checkbox')c[f]=el.checked;
+  else if(['spend','revenue','years','ev','fit'].includes(f))c[f]=parseFloat(el.value)||0;
+  else c[f]=el.value;
+  save();renderResults();
+}
+$('#channels').addEventListener('input',onEdit);
+$('#channels').addEventListener('change',onEdit);
+$('#channels').addEventListener('click',e=>{const id=e.target.dataset.del;if(!id)return;S.channels=S.channels.filter(c=>c.id!==id);save();renderChannels();renderResults()});
+$('#addBtn').addEventListener('click',()=>{S.channels.push(newCh());save();renderChannels();renderResults()});
+$('#clrBtn').addEventListener('click',()=>{if(!confirm('Remove all channels and reset the pass mark?'))return;S=JSON.parse(JSON.stringify(DEF));save();renderPM();renderChannels();renderResults()});
+$('#exBtn').addEventListener('click',()=>{
+  S.channels=[
+    newCh({name:'Google Search Ads',spend:12000,revenue:54000,ev:3,fit:4,years:5,last:'passed'}),
+    newCh({name:'Meta Ads',spend:9000,revenue:24000,ev:2,fit:3,years:3,last:'never'}),
+    newCh({name:'Regional TV spot',spend:20000,revenue:30000,ev:1,fit:3,years:8,last:'failed',sunk:true}),
+    newCh({name:'Trade fair stand',spend:8000,revenue:12000,ev:2,fit:2,years:6,last:'failed',sunk:true}),
+    newCh({name:'Email newsletter',spend:1500,revenue:9000,ev:3,fit:5,years:2,last:'passed'}),
+    newCh({name:'TikTok creators',spend:2000,revenue:5000,ev:2,fit:5,years:0,last:'never'})
+  ];
+  save();renderChannels();renderResults();
+});
+
+/* ---------- Step 3: the decision model ---------- */
+function evalCh(c){
+  const p=S.pm,target=p.targetRoas||1;
+  const roas=c.spend>0?c.revenue/c.spend:0;
+  const rS=Math.min(roas/target,1.5)/1.5*100, eS=(c.ev-1)/2*100, fS=(c.fit-1)/4*100;
+  const ws=(p.wR+p.wE+p.wF)||1;
+  const score=(rS*p.wR+eS*p.wE+fS*p.wF)/ws;
+  const meets=roas>=target, passes=score>=p.minScore;
+  let v,why;
+  if(c.ev===1){v='TEST';why='Uncertainty: there is no reliable data, so we cannot put odds on the result. Run a small, time-boxed experiment (e.g. a hold-out region) instead of guessing either way.'}
+  else if(meets&&passes){v='KEEP';why=`Clears both bars: return ${roas.toFixed(1)}× vs ${target}× target, score ${Math.round(score)} vs pass mark ${p.minScore}.`}
+  else if(!meets&&!passes){v='STOP';why=`Misses both bars: return ${roas.toFixed(1)}× vs ${target}× target, score ${Math.round(score)} vs pass mark ${p.minScore}. Free the money for channels that earn it.`}
+  else if(meets){v='TEST';why=`Return is fine (${roas.toFixed(1)}×) but the overall score ${Math.round(score)} is below the pass mark — weak evidence or poor fit. Test to confirm before scaling.`}
+  else{v='TEST';why=`Strong on fit/evidence (score ${Math.round(score)}) but return ${roas.toFixed(1)}× is below the ${target}× target. Test a cheaper version before committing more.`}
+  const risk=c.ev===3?'Decision under risk · measured':c.ev===2?'Decision under risk · estimated':'Decision under uncertainty';
+  const flags=[];
+  if(v!=='KEEP'&&c.sunk)flags.push(['Sunk cost','What you already invested is gone whatever you decide. It is not a reason to keep paying — only future returns count.']);
+  else if(v!=='KEEP'&&c.years>=3)flags.push(['Sunk cost / habit',`Used for ${c.years} years. "We've always done it" is not evidence — judge it only on what it returns from now on.`]);
+  if(c.last==='failed'&&v!=='KEEP')flags.push(['Escalation of commitment','It failed the last review too. Adding money to "make it work this time" is the classic escalation trap. Set a stop date now.']);
+  if(c.ev===1&&c.years>=2)flags.push(['No evidence',`${c.years} years of spend without one reliable measurement.`]);
+  return {roas,score,v,why,risk,flags};
+}
+
+function plan(list){
+  const total=list.reduce((a,x)=>a+x.c.spend,0);
+  const tests=list.filter(x=>x.r.v==='TEST'),keeps=list.filter(x=>x.r.v==='KEEP');
+  const per=tests.length?total*S.pm.testShare/100/tests.length:0;
+  let testSum=0;
+  list.forEach(x=>{x.after=0;if(x.r.v==='TEST'){x.after=x.c.spend>0?Math.min(per,x.c.spend):per;testSum+=x.after}});
+  const keepPool=total-testSum,base=keeps.reduce((a,x)=>a+(x.c.revenue||x.c.spend),0);
+  keeps.forEach(x=>{x.after=base?keepPool*(x.c.revenue||x.c.spend)/base:0});
+  return {total,reserve:keeps.length?0:keepPool};
+}
+
+function renderResults(){
+  const box=$('#results');
+  if(!S.locked){box.innerHTML='<p class="muted">🔒 Lock the pass mark in Step 1 first. Decide what "good" means before you look at the results.</p>';return}
+  const list=S.channels.filter(c=>c.name.trim()||c.spend).map(c=>({c,r:evalCh(c)}));
+  if(!list.length){box.innerHTML='<p class="muted">Add at least one channel in Step 2.</p>';return}
+  const P=plan(list);
+  const n=v=>list.filter(x=>x.r.v===v).length;
+  let h=`<div class="sum"><div><b style="color:var(--keep)">${n('KEEP')}</b>Keep</div><div><b style="color:var(--test)">${n('TEST')}</b>Test</div><div><b style="color:var(--stop)">${n('STOP')}</b>Stop</div></div>`;
+  if(S.changes.length){h+=`<div class="flag"><b>⚠ Pass mark moved ${S.changes.length}× after it was set.</b> ${S.changes.map(x=>`${fmtTime(x.at)}: “${esc(x.reason)}”`).join(' · ')}. Ask: did we move the bar to save a channel we like?</div>`}
+  h+=list.map(({c,r})=>`<div class="res"><h3><span>${esc(c.name||'Unnamed channel')}</span><span class="badge ${r.v}">${r.v}</span></h3>
+    <div class="meta">Return ${r.roas.toFixed(1)}× · score ${Math.round(r.score)}/100 (pass ${S.pm.minScore}) · ${r.risk}</div>
+    <p style="margin:6px 0 0">${r.why}</p>
+    ${r.flags.map(f=>`<div class="flag"><b>⚠ ${f[0]}:</b> ${f[1]}</div>`).join('')}</div>`).join('');
+  h+=`<h2 style="margin-top:18px">Same budget, new split (${eur(P.total)})</h2>
+  <div class="scroll"><table><tr><th>Channel</th><th>Verdict</th><th class="n">Before</th><th class="n">After</th><th class="n">Change</th></tr>
+  ${list.map(x=>`<tr><td>${esc(x.c.name||'Unnamed')}</td><td><span class="badge ${x.r.v}">${x.r.v}</span></td><td class="n">${eur(x.c.spend)}</td><td class="n">${eur(x.after)}</td><td class="n">${x.after-x.c.spend>=0?'+':'−'}${eur(Math.abs(x.after-x.c.spend))}</td></tr>`).join('')}
+  ${P.reserve?`<tr><td>Reserve</td><td>—</td><td class="n">€0</td><td class="n">${eur(P.reserve)}</td><td class="n">+${eur(P.reserve)}</td></tr>`:''}
+  </table></div>
+  <p class="meta">Test channels get a capped share (${S.pm.testShare}% of the budget, never more than they had). Keep channels share the rest in proportion to the revenue they bring. Returns usually fall as a channel grows — move money in steps and re-review in one quarter.</p>
+  <div class="btns"><button id="copyBtn">Copy decision report</button><button class="ghost" onclick="window.print()">Print / PDF</button></div>`;
+  box.innerHTML=h;
+  $('#copyBtn').addEventListener('click',()=>copyReport(list,P));
+}
+
+function copyReport(list,P){
+  const p=S.pm;
+  let t=`CHANNEL VERDICT — decision report (${fmtTime(Date.now())})\n\nPass mark (locked ${fmtTime(S.lockedAt)}): ROAS ≥ ${p.targetRoas}×, score ≥ ${p.minScore}. Weights: return ${p.wR}, evidence ${p.wE}, fit ${p.wF}. Test budget ${p.testShare}%.\n`;
+  if(S.changes.length)t+=`Pass mark changed after setting: ${S.changes.map(x=>x.reason).join('; ')}\n`;
+  t+='\n'+list.map(({c,r,after})=>`${r.v} — ${c.name}: ${eur(c.spend)} → ${eur(after)}. ${r.why}${r.flags.length?' Warnings: '+r.flags.map(f=>f[0]).join(', ')+'.':''}`).join('\n');
+  if(P.reserve)t+=`\nReserve until tests report back: ${eur(P.reserve)}`;
+  const done=()=>alert('Report copied — paste it into an email or your notes.');
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(done).catch(()=>prompt('Copy the report:',t));
+  else prompt('Copy the report:',t);
+}
+
+renderPM();renderChannels();renderResults();
+</script>
+</body>
+</html>
