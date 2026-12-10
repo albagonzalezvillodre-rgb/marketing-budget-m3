@@ -22,5 +22,3 @@ We pasted the full challenge brief (all five challenges, theory, deadline and ha
 | Decision criteria (weighted) | Step 1 — three weights (return, evidence, fit); score vs pass mark on every verdict |
 | Decisions under risk vs. uncertainty | Step 2 — "How do you know?"; Step 3 — label "Decision under risk / uncertainty" on each channel |
 | Sunk cost & escalation of commitment | Step 3 — orange warning boxes (invested money, years of habit, failed last review) |
-
-Also summarised in the "📘 Course model inside this app" box at the top of the page.
